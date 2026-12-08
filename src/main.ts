@@ -2,6 +2,7 @@ import QRCode from 'qrcode'
 import {
   getSettingWithDefault,
   setupErrorHandling,
+  setupSentry,
   setupTheme,
   signalReady,
 } from '@screenly/edge-apps'
@@ -366,6 +367,7 @@ function renderCredentials(
 }
 
 async function render(): Promise<void> {
+  setupSentry('wifi-connect-app')
   setupErrorHandling()
   const { primary: accentColor } = setupTheme()
 
@@ -404,9 +406,7 @@ async function render(): Promise<void> {
   signalReady()
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-  void render()
-})
+document.addEventListener('DOMContentLoaded', () => void render())
 
 // Refits the SSID on rotation/resize — the portrait media query in
 // style.css changes both the clamp() ceiling and the available width.
